@@ -1,0 +1,153 @@
+.surface {
+	--line: color-mix(in srgb, currentColor 15%, transparent);
+	--subtle: color-mix(in srgb, currentColor 68%, transparent);
+	--shade: color-mix(in srgb, currentColor 5%, transparent);
+	box-sizing: border-box;
+	overflow: auto;
+	height: 100%;
+	min-width: 0;
+	padding: clamp(12px, 3vw, 32px);
+	font: inherit;
+}
+.top,
+.board,
+.empty {
+	max-width: 780px;
+	margin: 0 auto 16px;
+}
+.top,
+.title,
+.line,
+.actions,
+.filters {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+.top,
+.title,
+.line {
+	justify-content: space-between;
+}
+.top strong {
+	font-size: 22px;
+	letter-spacing: -0.04em;
+}
+.top span,
+.notice,
+.identity span,
+.actions span,
+.title small {
+	color: var(--subtle);
+	font-size: 13px;
+}
+.board {
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	overflow: hidden;
+}
+.title {
+	padding: 18px 20px 14px;
+	background: var(--shade);
+}
+.title h2 {
+	font-size: 19px;
+	letter-spacing: -0.025em;
+	margin: 2px 0 0;
+	overflow-wrap: anywhere;
+}
+.title small {
+	font-weight: 550;
+}
+.filters {
+	padding: 0 20px 16px;
+	background: var(--shade);
+	gap: 6px;
+}
+.row,
+.notice,
+.empty {
+	padding: 14px 20px;
+	border-top: 1px solid var(--line);
+}
+.empty {
+	margin-bottom: 0;
+}
+.empty code,
+.preview {
+	font:
+		13px / 1.6 ui-monospace,
+		monospace;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+.identity {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	overflow-wrap: anywhere;
+}
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13px;
+	white-space: nowrap;
+}
+.status::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	background: var(--dot, #929aa6);
+	border-radius: 50%;
+}
+.status[data-state="live"],
+.status[data-state="done"] {
+	--dot: #1aae85;
+}
+.status[data-state="blocked"],
+.status[data-state="stale"] {
+	--dot: #e3982c;
+}
+.status[data-state="working"] {
+	--dot: #568ae9;
+}
+.status[data-state="invalid"] {
+	--dot: #e16761;
+}
+.actions:not(:empty) {
+	margin-top: 12px;
+	gap: 8px;
+}
+.board button {
+	color: inherit;
+	border: 1px solid var(--line);
+	font: inherit;
+	font-size: 13px;
+	background: transparent;
+	padding: 6px 11px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+.board button:hover {
+	background: var(--shade);
+}
+.board button[aria-pressed="true"] {
+	color: white;
+	background: #235e53;
+	border-color: #235e53;
+}
+.preview {
+	margin: 12px 0 0;
+	background: #101b23;
+	color: #d9ede8;
+	border-radius: 9px;
+	padding: 14px;
+	max-height: 21em;
+	overflow: auto;
+}
+.notice {
+	margin: 0;
+}

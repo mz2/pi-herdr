@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mz2.herdr",
+	"title": "Herdr",
+	"description": "Follow selected Herdr workspaces together, with opt-in terminal previews.",
+	"version": "0.1.0",
+	"icon": "terminal",
+	"requires": ["pi.transcript"]
+}
